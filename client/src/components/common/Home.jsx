@@ -7,7 +7,6 @@ import pic from '../../assets/home-pic.jpeg'
 
 function Home() {
   const { currentUser, setCurrentUser } = useContext(userAuthorContextObj)
-
   const { isSignedIn, user, isLoaded } = useUser()
   const [error, setError] = useState("");
   const navigate = useNavigate();
@@ -82,22 +81,17 @@ function Home() {
     }
   }, [isLoaded])
 
-
-
   useEffect(() => {
-
-    if (currentUser?.role === "user" && error.length === 0) {
-      navigate(`/user-profile/${currentUser.email}`);
+    if (isSignedIn === true) {
+      if (currentUser?.role === "user") {
+        navigate(`/user-profile/${currentUser.email}`);
+      } else if (currentUser?.role === "author") {
+        navigate(`/author-profile/${currentUser.email}`);
+      } else if (currentUser?.role === "admin") {
+        navigate(`/admin-profile/${currentUser.email}`);
+      }
     }
-    if (currentUser?.role === "author" && error.length === 0) {
-      console.log("first")
-      navigate(`/author-profile/${currentUser.email}`);
-    }
-    if(currentUser?.role==='admin' && error.length===0){
-      navigate(`/admin-profile/${currentUser.email}`)
-    }
-  }, [currentUser]);
-
+  }, [isSignedIn, currentUser]);
 
   return (
     <div className='container'>

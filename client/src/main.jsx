@@ -17,8 +17,13 @@ import Active from './components/admin/Active.jsx'
 import Inactive from './components/admin/Inactive.jsx'
 import UserAuthorContext from './contexts/UserAuthorContext.jsx';
 import AllUsersContext from './contexts/AllUsersContext.jsx';
+import { ClerkProvider } from '@clerk/clerk-react';
 
+const PUBLISHABLE_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
 
+if (!PUBLISHABLE_KEY) {
+  throw new Error('Add your Clerk Publishable Key to the .env file');
+}
 
 const browserRouterObj = createBrowserRouter([
   {
@@ -106,12 +111,12 @@ const browserRouterObj = createBrowserRouter([
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <UserAuthorContext>
-      <AllUsersContext>
-      <RouterProvider router={browserRouterObj} future={{
-        v7_startTransition: true,
-      }} />
-      </AllUsersContext>
-    </UserAuthorContext>
-  </StrictMode>,
-)
+    <ClerkProvider publishableKey={PUBLISHABLE_KEY}>
+      <UserAuthorContext>
+        <AllUsersContext>
+          <RouterProvider router={browserRouterObj} />
+        </AllUsersContext>
+      </UserAuthorContext>
+    </ClerkProvider>
+  </StrictMode>
+);

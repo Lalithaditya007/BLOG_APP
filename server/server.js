@@ -9,7 +9,7 @@ const authorApp = require('./API/authorApi')
 const cors = require('cors');
 app.use(cors());
 
-const port = process.env.PORT || 4000 //if port no in env file doesnt exist it takes port no which is after || operator
+const port = process.env.PORT || 3000 //if port no in env file doesnt exist it takes port no which is after || operator
 
 //db connection
 mongoose.connect(process.env.DBURL)

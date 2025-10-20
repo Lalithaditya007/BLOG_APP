@@ -13,13 +13,19 @@ const Header = () => {
   // Add these lines
   const { isSignedIn, user, isLoaded } = useUser();
   const handleSignOut = async () => {
-    console.log("signout called")
+    console.log("signout called");
     try {
       await signOut();
-      // Clear local storage after successful sign out
-      setCurrentUser(null)
+      // Clear local storage and reset currentUser
+      setCurrentUser({
+        firstName: "",
+        lastName: "",
+        email: "",
+        profileImageUrl: "",
+        role: "",
+      });
       localStorage.clear();
-      navigate('/')
+      navigate("/");
     } catch (err) {
       console.error("Error signing out:", err);
     }
@@ -27,15 +33,15 @@ const Header = () => {
 
   return (
     <div>
-      <nav className="header   d-flex justify-content-between align-content-center py-3">
+      <nav className="header d-flex justify-content-between align-content-center py-3">
         <div className="d-flex justify-content-center">
-          <Link href="/">
+          <Link to="/">
             <img src='https://logodix.com/logo/34884.jpg' alt="" width="60px" className="ms-4" />
           </Link>
         </div>
         <ul className="text-white d-flex justify-content-center  list-unstyled">
           {!isSignedIn ? (
-            <>
+            <>  
               <li>
                 <Link to="signin" className=" link me-4 ">
                   Sign In
